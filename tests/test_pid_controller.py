@@ -52,6 +52,19 @@ class TestPIDController(unittest.TestCase):
 
         self.assertAlmostEqual(output, 100.0)
 
+    def test_invalid_dt(self):
+        pid = PIDController(
+            kp=1.0,
+            ki=0.0,
+            kd=0.0,
+            setpoint=100
+        )
+
+        with self.assertRaises(ValueError):
+            pid.compute(80, 0)
+
+        with self.assertRaises(ValueError):
+            pid.compute(80, -0.1)
 
 if __name__ == "__main__":
     unittest.main()
